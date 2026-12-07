@@ -1,0 +1,132 @@
+{
+  "version": "token-radar-01-v13",
+  "as_of": "2026-11-14",
+  "snapshot_protocols": 758,
+  "watchlist": 40,
+  "floor_usd": 50000000,
+  "definitions": {
+    "value_comps": 95,
+    "odds_popA": 522,
+    "odds_label_rate": 0.6264,
+    "clean_below_floor": 138,
+    "off_list_20": 20,
+    "board_universe": 198,
+    "off_list_slugs": [
+      "bybit",
+      "bitfinex",
+      "robinhood",
+      "wbtc",
+      "binance-staked-eth",
+      "coinbase-bridge",
+      "bitget",
+      "binance-bitcoin",
+      "gemini",
+      "bitstamp",
+      "htx",
+      "usdt0",
+      "deribit",
+      "sentora-curator",
+      "base-bridge",
+      "kucoin",
+      "crypto-com",
+      "ccip",
+      "hashkey-exchange",
+      "unit"
+    ]
+  },
+  "value_v28": {
+    "loo": {
+      "mean": 1.4647,
+      "median_ratio": 2.6999
+    },
+    "wf": {
+      "mean": 1.5682,
+      "median_ratio": 2.5513
+    },
+    "ten_fold": {
+      "mean": 1.5006,
+      "median_ratio": 3.1132
+    }
+  },
+  "value_logtvl_only": {
+    "loo": {
+      "mean": 1.4739,
+      "median_ratio": 3.256
+    },
+    "wf": {
+      "mean": 1.586,
+      "median_ratio": 3.1434
+    },
+    "ten_fold": {
+      "mean": 1.4798,
+      "median_ratio": 3.3037
+    }
+  },
+  "value_median_gate": {
+    "loo_improves": true,
+    "wf_improves": true,
+    "loo_shuffle": {
+      "actual_median": 2.6999,
+      "shuffled_p95": 4.2761,
+      "shuffled_min": 2.7014,
+      "shuffled_max": 4.5401,
+      "passes": true
+    },
+    "wf_shuffle": {
+      "actual_median": 2.5513,
+      "shuffled_p95": 5.6715,
+      "shuffled_min": 2.4781,
+      "shuffled_max": 6.0337,
+      "passes": true
+    }
+  },
+  "value_bootstrap": {
+    "median_ratio": 2.8702,
+    "p10": 2.2062,
+    "p90": 3.8217
+  },
+  "value_range_honesty": {
+    "p25_p75_coverage": 0.5208,
+    "p10_p90_coverage": 0.7917
+  },
+  "odds_o38": {
+    "loo": {
+      "brier": 0.1562,
+      "auc": 0.845
+    },
+    "wf": {
+      "brier": 0.22,
+      "auc": 0.7044
+    },
+    "ten_fold": {
+      "brier": 0.1607,
+      "auc": 0.8339
+    },
+    "base_brier": 0.234
+  },
+  "board_gate": {
+    "rows": 198,
+    "ranks_1_to_n": true,
+    "implied_nonincreasing": true,
+    "farm_steps_valid": true,
+    "slugs_unique_and_known": true,
+    "watchlist_covered": 40,
+    "watchlist_total": 40,
+    "counts": {
+      "farm": 7,
+      "watch": 24,
+      "pass": 167,
+      "total": 198
+    },
+    "board_implied_usd": 680378199,
+    "universe_implied_usd": 8155632679,
+    "farm_steps_sample": [
+      "Open USDD on Tron and connect a fresh wallet that holds enough Tron gas for several transactions; check the URL against the protocol's official account before you approve anything.",
+      "Open a collateralised position and mint on USDD with a real position, not a dust amount, and keep the position open: the protocol holds $1.06B in total value, so a real stake is what a snapshot can see.",
+      "Do the same action a second time a week later, from the same wallet, so the activity reads as a returning user rather than a one-off airdrop hunter.",
+      "Repeat the core action on Ethereum as well, because USDD runs on more than one chain and multi-chain users are the ones most airdrops weight heaviest.",
+      "Leave the position untouched for at least a month and check the protocol's announcements weekly; claim promptly when a token is announced, and never sign a transaction a third-party site asks for."
+    ]
+  },
+  "seconds": 94
+}
