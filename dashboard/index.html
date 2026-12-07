@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Which pre-token protocol is worth farming next — and what to do about it. Built from the sealed snapshot of 2026-11-14. No hand-kept list: every number below is computed from the snapshot by the two models.</p>
+  </div>
+  <div class="badge">v13 &middot; make.fun token-radar-01</div>
+</header>
+
+<section id="cover" aria-label="Cover">
+  <div class="kpis" id="kpis"></div>
+  <div class="cover-grid">
+    <div class="card">
+      <h2>The formula</h2>
+      <p class="formula">implied value = P(token) &times; E[mcap]</p>
+      <p class="fine">P(token) is the O38 odds model. E[mcap] = TVL &times; multiple, where the multiple is the V28 value model: exp(predicted ln mcap &minus; ln TVL). The 5% airdrop share enters only the farmer's drop (below): drop = P &times; 5% &times; multiple &times; position. 5% is the share of a token supply a launch commonly allocates to an airdrop — a stated assumption, not a fact.</p>
+      <h2>Integrity strip</h2>
+      <p class="fine" id="integrity"></p>
+      <h2>Range honesty</h2>
+      <p class="fine" id="range"></p>
+    </div>
+    <div class="card">
+      <h2>Value model V28 — terms</h2>
+      <table class="terms" id="valueTerms"></table>
+      <h2>Odds model O38 — terms</h2>
+      <table class="terms" id="oddsTerms"></table>
+    </div>
+    <div class="card">
+      <h2>Top 5 FARM rows</h2>
+      <p class="fine">Best return on a farmer's hour, not the biggest protocol. Rank is by implied value; FARM is by net per hour.</p>
+      <table class="mini" id="topFarm"></table>
+    </div>
+  </div>
+</section>
+
+<section id="board" aria-label="Board">
+  <h2>The board <span class="fine" id="boardCount"></span></h2>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or slug" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <select id="tier" aria-label="Tier">
+      <option value="">All tiers</option><option>FARM</option><option>WATCH</option><option>PASS</option>
+    </select>
+    <button id="reset" type="button">Reset</button>
+    <button id="csv" type="button">Export CSV</button>
+    <button id="json" type="button">Export JSON</button>
+  </div>
+  <div class="controls sliders">
+    <label>Position $<input id="pos" type="number" min="100" max="100000" step="100" value="1000"> <span class="fine">a standard farmer's position</span></label>
+    <label>Drop share <input id="share" type="range" min="1" max="15" step="1" value="5"> <span id="shareVal">5%</span> <span class="fine">of supply to the airdrop</span></label>
+    <label>Horizon <input id="horizon" type="range" min="30" max="720" step="30" value="360"> <span id="horizonVal">360d</span> <span class="fine">days to launch, caps the plan</span></label>
+  </div>
+  <p class="fine" id="econNote"></p>
+  <div class="tablewrap"><table class="board" id="boardTable">
+    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>Implied</th><th>P(token)</th><th>Multiple</th><th>Drop</th><th>Net/hr</th><th>Tier</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="fine" id="shownCount"></p>
+</section>
+
+<aside id="drawer" aria-label="Row detail" hidden>
+  <button id="closeDrawer" type="button" aria-label="Close">&times;</button>
+  <div id="detail"></div>
+  <h3>Nearest peers — same category, closest by TVL</h3>
+  <table class="mini" id="peers"></table>
+</aside>
+
+<footer>
+  <p class="fine">Models: V28 ridge (log TVL + category + chain count), O38 logit (age, growth, category, off-list, family, age&sup2;). Validation: leave-one-out, walk-forward, 10-fold, 40 shuffles, 200 bootstraps. Full numbers in VALIDATION.md. The two model numbers (multiple, P) are measured; the farm economics (drop, horizon, net/hr) are estimates from stated assumptions.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
